@@ -1,0 +1,15 @@
+---
+import { readCachedPage } from '../wp/cache.mjs';
+
+const page = readCachedPage('/');
+if (!page?.body) {
+  return new Response('Homepage snapshot is not cached yet. Open npm run dev once, or run npm run sync.', {
+    status: 503,
+    headers: { 'content-type': 'text/plain; charset=utf-8' },
+  });
+}
+return new Response(page.body, {
+  status: page.status || 200,
+  headers: { 'content-type': 'text/html; charset=utf-8' },
+});
+---

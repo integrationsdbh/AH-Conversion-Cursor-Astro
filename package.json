@@ -1,0 +1,16 @@
+{
+  "name": "ah-conversion-cursor-astro",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "sync": "node scripts/sync.mjs",
+    "build": "astro build",
+    "build:full": "node scripts/sync.mjs && astro build",
+    "preview": "node scripts/serve.mjs",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "astro": "^5.16.0"
+  }
+}

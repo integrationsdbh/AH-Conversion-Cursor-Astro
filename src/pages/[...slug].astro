@@ -1,0 +1,24 @@
+---
+import { readCachedPage, listPrerenderPages } from '../wp/cache.mjs';
+
+export function getStaticPaths() {
+  return listPrerenderPages()
+    .filter((page) => page.path && page.path !== '/')
+    .map((page) => ({
+      params: { slug: page.path.replace(/^\/|\/$/g, '') },
+      props: { pathname: page.path },
+    }));
+}
+
+const page = readCachedPage(Astro.props.pathname);
+if (!page?.body) {
+  return new Response('This snapshot is missing from the local cache.', {
+    status: 404,
+    headers: { 'content-type': 'text/plain; charset=utf-8' },
+  });
+}
+return new Response(page.body, {
+  status: page.status || 200,
+  headers: { 'content-type': 'text/html; charset=utf-8' },
+});
+---
